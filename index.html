@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>oktagon — Kasir POS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="main">
+      <nav class="navbar glass">
+        <a href="index.html" class="brand">oktagon</a>
+        <div class="nav-tabs">
+          <a href="index.html" class="nav-tab active">Menu</a>
+          <a href="edit.html" class="nav-tab">Edit</a>
+          <a href="riwayat.html" class="nav-tab">Riwayat Transaksi</a>
+        </div>
+        <button class="cart-btn desk" onclick="togglePanel()">
+          <span class="fade">Pesanan</span><span id="nav-total">Rp 0</span><b id="nav-count" class="badge">0</b>
+        </button>
+      </nav>
+
+      <section class="filter-bar glass">
+        <div class="cat-bar" id="categories"></div>
+        <input id="search" placeholder="Cari menu...">
+      </section>
+
+      <main class="grid" id="menu-grid"></main>
+    </div>
+
+    <div id="panel-backdrop" class="backdrop" onclick="togglePanel(false)"></div>
+    <aside id="order-panel" class="order-panel glass">
+      <div class="row">
+        <h3>Pesanan</h3>
+        <div class="flex"><button class="del" onclick="clearCart()">Hapus</button><button class="x" onclick="togglePanel(false)">✕</button></div>
+      </div>
+
+      <div class="flex">
+        <button class="opt active" onclick="setOpt(this,'type')">Dine In</button>
+        <button class="opt" onclick="setOpt(this,'type')">Take Away</button>
+      </div>
+
+      <input id="in-customer" placeholder="Nama pelanggan / No. Meja (opsional)">
+      <div id="cart-items" class="cart-list"></div>
+
+      <div class="summary">
+        <div class="row"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+        <div class="row"><span>Total Diskon</span><span id="total-disc">-Rp 0</span></div>
+        <div class="row total"><span>Total Bayar</span><span id="total">Rp 0</span></div>
+        <div class="row"><span>Uang Bayar (Rp)</span><input id="in-pay" type="number" min="0" placeholder="0" oninput="updateSummary()"></div>
+        <div class="row"><span>Kembalian</span><b id="change">Rp 0</b></div>
+      </div>
+
+      <div class="flex">
+        <button class="opt active" onclick="setOpt(this,'pay')">Tunai</button>
+        <button class="opt" onclick="setOpt(this,'pay')">QRIS</button>
+        <button class="opt" onclick="setOpt(this,'pay')">Debit</button>
+      </div>
+      <button class="btn-main" onclick="checkout()">Bayar Sekarang</button>
+    </aside>
+  </div>
+
+  <button class="cart-btn mob" onclick="togglePanel()">
+    <span>Pesanan • <span id="nav-total-m">Rp 0</span></span><b id="nav-count-m" class="badge">0</b>
+  </button>
+
+  <div id="m-receipt" class="modal" onclick="backdropClose(event,'m-receipt')">
+    <div class="modal-box">
+      <div id="receipt-body"></div>
+      <div class="flex no-print">
+        <button class="btn-main" onclick="window.print()">Cetak Struk</button>
+        <button class="btn-sub" onclick="toggleModal('m-receipt',0)">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
