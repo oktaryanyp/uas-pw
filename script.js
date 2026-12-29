@@ -18,7 +18,7 @@ const defaultMenu = [
   [9,"Teh Hijau","Minuman",24000,"🍵"],         [10,"Es Jeruk Nipis Madu","Minuman",18000,"🍋"],
   [11,"Nasi Goreng Kampung","Makanan",30000,"🍳"],   [12,"Nasi Ayam Geprek","Makanan",28000,"🍗"],
   [13,"Nasi Ayam Sambal Matah","Makanan",32000,"🍛"],[14,"Nasi Sapi Lada Hitam","Makanan",38000,"🥩"],
-  [15,"Mie Goreng Spesial","Makanan",26000,"🍜"],    [16,"Bakmi Jawa 1","Makanan",28000,"🍲"],
+  [15,"Mie Goreng Spesial","Makanan",26000,"🍜"],    [16,"Bakmi Jawa","Makanan",28000,"🍲"],
   [17,"Nasi Telur Dadar Krispi","Makanan",22000,"🍳"],[18,"Soto Ayam Lamongan","Makanan",28000,"🥣"],
   [19,"Pisang Goreng Keju","Lainnya",18000,"🍌"],    [20,"Roti Bakar Cokelat Keju","Lainnya",20000,"🍞"],
   [21,"Tahu Cabai Garam","Lainnya",18000,"🌶️"],      [22,"Singkong Goreng Keju","Lainnya",16000,"🍠"],
